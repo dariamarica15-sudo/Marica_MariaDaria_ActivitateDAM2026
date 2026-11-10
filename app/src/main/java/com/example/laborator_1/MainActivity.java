@@ -1,6 +1,7 @@
 package com.example.laborator_1;
 
 import android.os.Bundle;
+import android.util.Log;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -20,5 +21,30 @@ public class MainActivity extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        Log.e("CICLU_VIATA"," Activitatea a fost creata!");
+    }
+
+    @Override
+    protected void onStart (){
+        super.onStart();
+        Log.w("CICLU_VIATA"," Activitatea a pornit!");
+    }
+
+    @Override
+    protected void onResume(){
+        super.onResume();
+        Log.d("CICLU_VIATA"," Activitatea a revenit la foreground!");
+    }
+
+    @Override
+    protected void onPause(){
+        super.onPause();
+        Log.i("CICLU_VIATA"," Activitatea a fost pusa in background!");
+    }
+
+    @Override
+    protected void onStop(){
+        super.onStop();
+        Log.v("CICLU_VIATA"," Activitatea a fost oprita!");
     }
 }
