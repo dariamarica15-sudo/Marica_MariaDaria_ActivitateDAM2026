@@ -13,9 +13,12 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
+import java.util.ArrayList;
+
 public class MainActivity extends AppCompatActivity {
 
     private ActivityResultLauncher<Intent> launcher;
+    private ArrayList<MagazinDeModa> listaMagazine = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -40,20 +43,35 @@ public class MainActivity extends AppCompatActivity {
                                     (MagazinDeModa) bundle.getSerializable("magazin");
 
                             if (magazin != null) {
-                                Toast.makeText(this, magazin.toString(),
-                                        Toast.LENGTH_LONG).show();
+                                listaMagazine.add(magazin);
+
+//                                Toast.makeText(this, magazin.toString(),
+//                                        Toast.LENGTH_LONG).show();
+
+                                Intent intentLista = new Intent(
+                                        MainActivity.this,
+                                        ListaMagazineModa.class
+                                );
+                                intentLista.putExtra("listaMagazine", listaMagazine);
+                                startActivity(intentLista);
                             }
                         }
                     }
                 }
         );
 
-
         Button btnAdauga = findViewById(R.id.btnAdauga);
+        Button btnLista = findViewById(R.id.btnLista);
 
         btnAdauga.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, AdaugaMagazinModa.class);
             launcher.launch(intent);
+        });
+
+        btnLista.setOnClickListener(v -> {
+            Intent intent = new Intent(MainActivity.this, ListaMagazineModa.class);
+            intent.putExtra("listaMagazine", listaMagazine);
+            startActivity(intent);
         });
     }
 }
